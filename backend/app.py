@@ -38,7 +38,7 @@ if __name__ == "__main__":
     # Run jobs with Executor (pass manager so statuses update)
     Executor(jobs, manager).run()
 
-    # Print summary
+    # Print summary 
     print("\n=== SUMMARY ===")
     print(f"Pending: {len(manager.get_jobs_by_status('pending'))}")
     print(f"Completed: {len(manager.get_jobs_by_status('completed'))}")
