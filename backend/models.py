@@ -54,3 +54,21 @@ class DataProcessingJob(Job):
         print(f"Processing dataset {self.dataset}...")
         # Status should NOT be updated here.
         # TaskManager.update_status() handles that after execution.
+
+class PriorityJob(Job):
+    """Child class: represents a priority-based job."""
+
+    def __init__(self, job_id: int, description: str, priority: str) -> None:
+        super().__init__(job_id, description)
+        self.priority = priority.lower()
+
+    def execute(self) -> None:
+        print(f"Running {self.priority}-priority job: {self.description}...")
+
+    def __repr__(self) -> str:
+        return (
+            f"<PriorityJob id={self.job_id} "
+            f"priority={self.priority} "
+            f"status={self.status} "
+            f"desc='{self.description}'>"
+        )

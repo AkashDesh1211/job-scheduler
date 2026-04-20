@@ -3,22 +3,32 @@ app.py
 Build a few jobs, register them, run them, print a summary.
 """
 
-from models import EmailJob, DataProcessingJob
+from models import EmailJob, DataProcessingJob, PriorityJob
 from task_manager import TaskManager
 from executor import Executor
 
 
 def build_jobs():
     return [
-        EmailJob(1, "user@example.com"),
-        DataProcessingJob(2, "dataset_A"),
-        EmailJob(3, "admin@example.com"),
-        DataProcessingJob(4, "dataset_B"),
+        PriorityJob(1, "System security alert", "high"),
+        EmailJob(2, "user@example.com"),
+        DataProcessingJob(3, "dataset_A"),
+        PriorityJob(4, "Generate weekly report", "medium"),
+        EmailJob(5, "admin@example.com"),
+        DataProcessingJob(6, "dataset_B"),
     ]
+
+def sort_jobs_by_priority(jobs):
+    priority_order = {"high": 0, "medium": 1, "low": 2}
+
+    return sorted(
+        jobs,
+        key=lambda job: priority_order.get(getattr(job, "priority", "low"), 3)
+    )
 
 
 if __name__ == "__main__":
-    jobs = build_jobs()
+    jobs = sort_jobs_by_priority(build_jobs())
     manager = TaskManager()
 
     # Add all jobs (initially "pending")
